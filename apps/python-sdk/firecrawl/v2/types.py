@@ -140,7 +140,10 @@ class DocumentMetadata(BaseModel):
     num_pages: Optional[int] = None
     total_pages: Optional[int] = None
     content_type: Optional[str] = None
-    proxy_used: Optional[Literal["basic", "stealth"]] = None
+    # Known values are "basic" and "stealth". The field stays a plain string
+    # because a self-hosted deployment has been reported to return "none" when no
+    # proxy is configured, and an unexpected value must not fail the whole response.
+    proxy_used: Optional[str] = None
     timezone: Optional[str] = None
     cache_state: Optional[Literal["hit", "miss"]] = None
     cached_at: Optional[str] = None
